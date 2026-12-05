@@ -12,6 +12,17 @@ export const claimInput = gameInput.extend({ number: z.number().int().positive()
 export const gameSchema = z.object({ name: z.string(), total: z.number(), unwrapped: z.number(), boxes: z.array(z.object({ number: z.number(), taken: z.boolean() })) });
 export const revealSchema = z.object({ gift_name: z.enum(giftNames), amount: z.number(), currency: z.enum(currencies), number: z.number() });
 export function usdBudget(budget: number, currency: Currency) { return Math.round((budget * demoRates[currency] + Number.EPSILON) * 100) / 100; }
+export function eventCost(budget: number, currency: Currency) {
+  const gifts = usdBudget(budget, currency);
+  const giftCents = Math.round(gifts * 100);
+  const feeCents = Math.floor((giftCents * 5 + 50) / 100);
+  return { gifts, fee: feeCents / 100, total: (giftCents + feeCents) / 100 };
+}
+export type HostGift = { box_number: number; gift_name: string; amount: number; currency: string; guest_name: string | null; guest_email: string | null; claimed_at: string | null };
+export function unwrapSummary(gifts: HostGift[]) {
+  const picked = gifts.filter(gift => gift.claimed_at !== null);
+  return { count: picked.length, value: Math.round(picked.reduce((sum, gift) => sum + Number(gift.amount), 0) * 100) / 100 };
+}
 export function perGuestAmount(budget: number, guests: number) { return Math.floor((budget * 100 + Number.EPSILON) / guests) / 100; }
 export function money(amount: number, currency: string) { return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount); }
 export function suggestedGifts(guests: number) { return Array.from({ length: guests }, (_, i) => giftNames[i % giftNames.length] ?? giftNames[0]); }

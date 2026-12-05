@@ -7,9 +7,9 @@ export const hostEvent = createServerFn({ method: 'GET' }).middleware([requireSu
   .handler(async ({ data, context }) => {
     const { data: event, error } = await context.supabase.from('events').select('id,name,total_budget,currency,guest_count,guest_names,status,share_token,spent_usd').eq('id', data.eventId).eq('user_id', context.userId).single();
     if (error || !event) throw new Error('This event is not available.');
-    const { count, error: countError } = await context.supabase.from('event_gifts').select('id', { head: true, count: 'exact' }).eq('event_id', event.id).not('claimed_at', 'is', null);
-    if (countError) throw new Error('Gift progress could not be loaded.');
-    return { ...event, unwrapped: count ?? 0 };
+    const { data: gifts, error: giftError } = await context.supabase.from('event_gifts').select('box_number,gift_name,amount,currency,guest_name,guest_email,claimed_at').eq('event_id', event.id).order('box_number');
+    if (giftError) throw new Error('Gift progress could not be loaded.');
+    return { ...event, gifts: gifts ?? [], unwrapped: gifts?.filter(gift => gift.claimed_at !== null).length ?? 0 };
   });
 export const confirmEvent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(confirmationSchema)
   .handler(async ({ data, context }) => {

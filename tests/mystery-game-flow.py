@@ -46,10 +46,16 @@ async def main():
   await page.get_by_role('alert').filter(has_text='Please top up').wait_for()
   assert db('events?id=eq.'+event_id)[0]['status']=='draft'
   assert not db('wallet_transactions?event_id=eq.'+event_id)
-  db('wallets','POST',{'user_id':owner,'balance':100,'currency':'USD'})
+  db('wallets','POST',{'user_id':owner,'balance':30,'currency':'USD'})
+  await page.get_by_role('button',name='Confirm event',exact=True).click()
+  await page.get_by_role('alert').filter(has_text='Please top up').wait_for()
+  assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==30
+  assert not db('wallet_transactions?service_fee_event_id=eq.'+event_id)
+  db('wallets?user_id=eq.'+owner,'PATCH',{'balance':100})
   await page.get_by_role('button',name='Confirm event',exact=True).click()
   await page.get_by_role('heading',name='Share the surprise').wait_for()
-  assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==70
+  assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==68.5
+  assert float(db('wallet_transactions?service_fee_event_id=eq.'+event_id)[0]['amount'])==-1.5
   assert float(db('wallet_transactions?event_id=eq.'+event_id)[0]['amount'])==-30
   event=db('events?id=eq.'+event_id)[0]
   assert event['status']=='confirmed'
@@ -61,7 +67,8 @@ async def main():
   # Repeat confirmation through authenticated database RPC: must not debit twice.
   again=await page.evaluate('''async (id)=>{const {supabase}=await import('/src/integrations/supabase/client.ts');const r=await supabase.rpc('confirm_mystery_event',{p_event_id:id,p_gift_names:['Coffee shop gift card','E-book gift card','Wellness gift card']});return {data:r.data,error:!!r.error}}''',event_id)
   assert again['data']['confirmed'] and not again['error']
-  assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==70
+  assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==68.5
+  assert len(db('wallet_transactions?service_fee_event_id=eq.'+event_id))==1
   assert len(db('wallet_transactions?event_id=eq.'+event_id))==1
   guest=await browser.new_context()
   gp=await guest.new_page()
@@ -82,6 +89,8 @@ async def main():
   await gp.locator('.gift-reveal img').evaluate('(img)=>img.decode()')
   await gp.screenshot(path='/tmp/browser/mystery/reveal.png')
   assert '₹833.33' in await gp.locator('.gift-reveal').inner_text()
+  await page.locator('.unwrapped-list').get_by_text('alex@example.com',exact=True).wait_for(timeout=12000)
+  assert '1 of 3 gifts unwrapped' in await page.locator('.unwrapped-section').inner_text()
   await gp.reload(wait_until='domcontentloaded')
   await gp.get_by_label('Your name').fill('Alex again')
   await gp.get_by_label('Email',exact=True).fill('ALEX@example.com')
@@ -108,7 +117,8 @@ async def main():
   await page.reload(wait_until='domcontentloaded')
   assert '3 of 3 gifts unwrapped' in await page.locator('.unwrap-progress').inner_text()
   await page.goto(BASE+'/dashboard',wait_until='domcontentloaded')
-  assert await page.locator('.wallet-value').inner_text()=='USD 70.00'
+  assert await page.locator('.wallet-value').inner_text()=='USD 68.50'
+  assert 'Service fee: '+name in await page.locator('.history-list').inner_text()
   assert 'Demo exchange rates' in await page.locator('.history-list').inner_text()
   assert '₹2,500.00' in await page.locator('.history-list').inner_text()
   await page.screenshot(path='/tmp/browser/mystery/dashboard.png')
@@ -120,6 +130,7 @@ async def main():
   # Restore only test-host data.
   db('event_gifts?event_id=eq.'+event_id,'DELETE')
   db('wallet_transactions?event_id=eq.'+event_id,'DELETE')
+  db('wallet_transactions?service_fee_event_id=eq.'+event_id,'DELETE')
   db('events?id=eq.'+event_id,'DELETE')
   db('wallets?user_id=eq.'+owner,'DELETE')
   await browser.close()

@@ -34,6 +34,8 @@ use the editor.
 - Mystery event confirmation and anonymous gift claims run in transactional database functions; event and wallet locks plus unique event/email constraints prevent repeated spending and concurrent duplicate picks.
 - Anonymous game reads expose only numbered availability and event names; gift names and guest PII stay owner-scoped, with only the freshly claimed gift returned to its guest.
 - Keep demo conversion, gift allowance and generic gift validation in the browser-safe mystery module; database confirmation independently enforces the same rules.
+- Keep event cost calculations in the browser-safe mystery module and independently enforce them atomically in confirmation; store service-fee debits separately from gift credits so refunds cannot include fees.
+- Fetch unwrap contact details only through the authenticated owner-scoped host event function and reuse one polling list on host event and share views to avoid public disclosure.
 - Stripe wallet top-ups use the owner's test account; checkout creation requires account authentication, while only a signature-verified webhook may call the service-role-only atomic credit function, preventing forged or duplicate credits.
 - Keep USD top-up amount rules in the shared browser-safe top-up module; keep Stripe SDK and private credentials behind dynamic server imports so secrets never enter the browser.
 - Keep planner validation in a shared browser-safe module with rule tests so the date picker and submission enforce the same constraints.

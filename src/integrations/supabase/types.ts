@@ -70,6 +70,7 @@ export type Database = {
           id: string
           name: string
           occasion: string
+          service_fee_usd: number
           share_token: string | null
           spent_usd: number | null
           status: string
@@ -87,6 +88,7 @@ export type Database = {
           id?: string
           name: string
           occasion: string
+          service_fee_usd?: number
           share_token?: string | null
           spent_usd?: number | null
           status?: string
@@ -103,6 +105,7 @@ export type Database = {
           id?: string
           name?: string
           occasion?: string
+          service_fee_usd?: number
           share_token?: string | null
           spent_usd?: number | null
           status?: string
@@ -154,6 +157,7 @@ export type Database = {
           id: string
           original_amount: number | null
           original_currency: string | null
+          service_fee_event_id: string | null
           stripe_session_id: string | null
           user_id: string
         }
@@ -166,6 +170,7 @@ export type Database = {
           id?: string
           original_amount?: number | null
           original_currency?: string | null
+          service_fee_event_id?: string | null
           stripe_session_id?: string | null
           user_id: string
         }
@@ -177,6 +182,7 @@ export type Database = {
           id?: string
           original_amount?: number | null
           original_currency?: string | null
+          service_fee_event_id?: string | null
           stripe_session_id?: string | null
           user_id?: string
         }
@@ -184,6 +190,13 @@ export type Database = {
           {
             foreignKeyName: "wallet_transactions_event_id_fkey"
             columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_transactions_service_fee_event_id_fkey"
+            columns: ["service_fee_event_id"]
             isOneToOne: false
             referencedRelation: "events"
             referencedColumns: ["id"]

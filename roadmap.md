@@ -28,3 +28,8 @@
 - [x] Add host share links, QR codes and unwrap counts.
 - [x] Add public guest picks with one email per event and race-safe claims.
 - [x] Verify host and guest flows, wallet rules and mobile layouts.
+
+# Service fee and host unwrap details
+- [x] Add the 5% fee summary, atomic total debit, and separate non-refundable fee history.
+- [x] Add owner-only unwrapped details and value progress on event and Share pages, refreshing every five seconds.
+- [x] Update the homepage gift note and verify rules and host/guest flows.

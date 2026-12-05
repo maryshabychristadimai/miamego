@@ -6,10 +6,11 @@ import { ArrowRight, Shuffle, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogHeader } from '@/components/ui/dialog';
 import { GiftArt } from '@/components/gift-art';
+import { UnwrappedGifts } from '@/components/unwrapped-gifts';
 import { legalHead } from '@/components/legal-page';
 import { hostEventOptions } from '@/lib/mystery.queries';
 import { confirmEvent } from '@/lib/mystery.functions';
-import { giftNames, money, perGuestAmount, suggestedGifts, surpriseGifts, usdBudget, type Currency } from '@/lib/mystery';
+import { giftNames, money, perGuestAmount, suggestedGifts, surpriseGifts, eventCost, type Currency } from '@/lib/mystery';
 
 export const Route = createFileRoute('/_authenticated/choose-gifts/$eventId')({
   head: () => legalHead('Choose gifts', 'Choose mystery gift cards for your Mi Amego guests.', '/choose-gifts'),
@@ -18,12 +19,13 @@ export const Route = createFileRoute('/_authenticated/choose-gifts/$eventId')({
 });
 function ChooseGifts() {
   const { eventId } = Route.useParams(); const { user } = Route.useRouteContext();
-  const { data: event } = useSuspenseQuery(hostEventOptions(eventId, user.id));
+  const { data: event } = useSuspenseQuery({ ...hostEventOptions(eventId, user.id), refetchInterval: 5000 });
   const [gifts, setGifts] = useState<string[]>(() => suggestedGifts(event.guest_count));
   const [swap, setSwap] = useState<number | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const confirm = useServerFn(confirmEvent); const navigate = useNavigate(); const client = useQueryClient();
   const allowance = perGuestAmount(Number(event.total_budget), event.guest_count);
-  const debit = usdBudget(Number(event.total_budget), event.currency as Currency);
+  const cost = eventCost(Number(event.total_budget), event.currency as Currency);
+  const debit = cost.gifts;
   async function submit() {
     setBusy(true); setError('');
     try {
@@ -37,7 +39,8 @@ function ChooseGifts() {
     <div className="mystery-heading"><div><span className="step-label">Gift selection</span><h1>Choose gifts</h1><p className="page-subtitle">{event.name}</p></div><Button variant="subtle" disabled={busy || event.status === 'confirmed'} onClick={() => setGifts(surpriseGifts(event.guest_count))}><Sparkles />Surprise me</Button></div>
     <section className="gift-budget-band"><div><span>Per guest · budget ÷ {event.guest_count}</span><strong>{money(Number(event.total_budget) / event.guest_count, event.currency)}</strong><small>Gift card value: {money(allowance, event.currency)} each</small></div><div><span>Event total</span><strong>{money(Number(event.total_budget), event.currency)}{event.currency !== 'USD' && ` (≈ ${money(debit, 'USD')})`}</strong><small>Demo exchange rates</small></div></section>
     {event.status === 'confirmed' ? <div className="payment-status">This event is confirmed.<Button asChild variant="ghost"><Link to="/share/$eventId" params={{ eventId }}>Share event<ArrowRight /></Link></Button></div> : <><div className="mystery-gift-grid">{gifts.map((name, i) => <article className="mystery-gift-card" key={i}><GiftArt name={name} /><div className="mystery-gift-copy"><span className="gift-guest-label">{event.guest_names[i] || `Guest ${i + 1}`}</span><h2>{name}</h2><p>{money(allowance, event.currency)}</p><Button variant="ghost" size="sm" disabled={busy} onClick={() => setSwap(i)}><Shuffle />Swap</Button></div></article>)}</div>
-    <div className="mystery-confirm"><p>{money(debit, 'USD')} will be deducted from your wallet.</p>{error && <div role="alert" className="form-error">{error}{error === 'Please top up' && <Button asChild variant="ghost"><Link to="/top-up">Top up<ArrowRight /></Link></Button>}</div>}<Button disabled={busy} onClick={submit}>{busy ? 'Confirming…' : 'Confirm event'}<ArrowRight /></Button></div></>}
+    <div className="mystery-confirm"><div className="confirmation-summary"><p>Gifts {money(cost.gifts, 'USD')} · Mi Amego service fee (5%) {money(cost.fee, 'USD')} · <strong>Total {money(cost.total, 'USD')}</strong></p><small>The total will be deducted from your wallet. The service fee is never returned or refunded; only gift credits can be.</small></div>{error && <div role="alert" className="form-error">{error}{error === 'Please top up' && <Button asChild variant="ghost"><Link to="/top-up">Top up<ArrowRight /></Link></Button>}</div>}<Button disabled={busy} onClick={submit}>{busy ? 'Confirming…' : 'Confirm event'}<ArrowRight /></Button></div></>}
+    {event.status === 'confirmed' && <UnwrappedGifts gifts={event.gifts} guests={event.guest_count} budget={Number(event.total_budget)} currency={event.currency} />}
     <Dialog open={swap !== null} onOpenChange={open => { if (!open) setSwap(null); }}><DialogContent><DialogHeader><DialogTitle>Swap gift</DialogTitle></DialogHeader><p className="page-subtitle">{money(allowance, event.currency)} per gift card</p><div className="swap-list">{giftNames.map(name => <Button variant="outline" key={name} onClick={() => { if (swap !== null) setGifts(current => current.map((gift, i) => i === swap ? name : gift)); setSwap(null); }}>{name}</Button>)}</div></DialogContent></Dialog>
   </main>;
 }

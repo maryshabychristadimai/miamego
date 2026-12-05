@@ -29,6 +29,13 @@
       "when": 1796454285562,
       "tag": "0003_validate_guest_claim_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796454598214,
+      "tag": "0004_event_service_fee",
+      "breakpoints": true
     }
   ]
 }
