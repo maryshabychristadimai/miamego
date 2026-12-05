@@ -9,7 +9,7 @@ export const confirmationSchema = eventIdSchema.extend({ gifts: z.array(z.enum(g
 export const gameInput = z.object({ token: z.uuid() });
 export const guestIdentity = z.object({ name: z.string().trim().min(1, 'Enter your name.').max(120), email: z.email('Enter a valid email.').trim().toLowerCase().max(254) });
 export const claimInput = gameInput.extend({ number: z.number().int().positive(), name: guestIdentity.shape.name, email: guestIdentity.shape.email });
-export const gameSchema = z.object({ name: z.string(), total: z.number(), unwrapped: z.number(), boxes: z.array(z.object({ number: z.number(), taken: z.boolean() })) });
+export const gameSchema = z.object({ name: z.string(), total: z.number(), unwrapped: z.number(), closed: z.boolean(), boxes: z.array(z.object({ number: z.number(), taken: z.boolean() })) });
 export const revealSchema = z.object({ gift_name: z.enum(giftNames), amount: z.number(), currency: z.enum(currencies), number: z.number() });
 export function usdBudget(budget: number, currency: Currency) { return Math.round((budget * demoRates[currency] + Number.EPSILON) * 100) / 100; }
 export function eventCost(budget: number, currency: Currency) {

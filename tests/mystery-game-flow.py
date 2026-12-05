@@ -131,6 +131,7 @@ async def main():
   db('event_gifts?event_id=eq.'+event_id,'DELETE')
   db('wallet_transactions?event_id=eq.'+event_id,'DELETE')
   db('wallet_transactions?service_fee_event_id=eq.'+event_id,'DELETE')
+  db('wallet_transactions?returned_event_id=eq.'+event_id,'DELETE')
   db('events?id=eq.'+event_id,'DELETE')
   db('wallets?user_id=eq.'+owner,'DELETE')
   await browser.close()

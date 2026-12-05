@@ -61,6 +61,7 @@ export type Database = {
       }
       events: {
         Row: {
+          closed_at: string | null
           confirmed_at: string | null
           created_at: string
           currency: string
@@ -70,6 +71,7 @@ export type Database = {
           id: string
           name: string
           occasion: string
+          returned_usd: number
           service_fee_usd: number
           share_token: string | null
           spent_usd: number | null
@@ -79,6 +81,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          closed_at?: string | null
           confirmed_at?: string | null
           created_at?: string
           currency?: string
@@ -88,6 +91,7 @@ export type Database = {
           id?: string
           name: string
           occasion: string
+          returned_usd?: number
           service_fee_usd?: number
           share_token?: string | null
           spent_usd?: number | null
@@ -96,6 +100,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          closed_at?: string | null
           confirmed_at?: string | null
           created_at?: string
           currency?: string
@@ -105,11 +110,86 @@ export type Database = {
           id?: string
           name?: string
           occasion?: string
+          returned_usd?: number
           service_fee_usd?: number
           share_token?: string | null
           spent_usd?: number | null
           status?: string
           total_budget?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallet_refund_items: {
+        Row: {
+          allocation_order: number
+          amount_cents: number
+          created_at: string
+          id: string
+          refund_request_id: string
+          status: string
+          stripe_refund_id: string | null
+          top_up_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allocation_order?: number
+          amount_cents: number
+          created_at?: string
+          id?: string
+          refund_request_id: string
+          status?: string
+          stripe_refund_id?: string | null
+          top_up_id: string
+        }
+        Update: {
+          allocation_order?: number
+          amount_cents?: number
+          created_at?: string
+          id?: string
+          refund_request_id?: string
+          status?: string
+          stripe_refund_id?: string | null
+          top_up_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_refund_items_refund_request_id_fkey"
+            columns: ["refund_request_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_refund_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_refund_items_top_up_id_fkey"
+            columns: ["top_up_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_top_ups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallet_refund_requests: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          id?: string
+          status?: string
           user_id?: string
         }
         Relationships: []
@@ -121,7 +201,9 @@ export type Database = {
           credited_at: string | null
           currency: string
           id: string
+          refunded_cents: number
           status: string
+          stripe_payment_intent_id: string | null
           stripe_session_id: string | null
           user_id: string
         }
@@ -132,7 +214,9 @@ export type Database = {
           credited_at?: string | null
           currency?: string
           id: string
+          refunded_cents?: number
           status?: string
+          stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
           user_id: string
         }
@@ -142,7 +226,9 @@ export type Database = {
           credited_at?: string | null
           currency?: string
           id?: string
+          refunded_cents?: number
           status?: string
+          stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
           user_id?: string
         }
@@ -157,6 +243,8 @@ export type Database = {
           id: string
           original_amount: number | null
           original_currency: string | null
+          refund_request_id: string | null
+          returned_event_id: string | null
           service_fee_event_id: string | null
           stripe_session_id: string | null
           user_id: string
@@ -170,6 +258,8 @@ export type Database = {
           id?: string
           original_amount?: number | null
           original_currency?: string | null
+          refund_request_id?: string | null
+          returned_event_id?: string | null
           service_fee_event_id?: string | null
           stripe_session_id?: string | null
           user_id: string
@@ -182,6 +272,8 @@ export type Database = {
           id?: string
           original_amount?: number | null
           original_currency?: string | null
+          refund_request_id?: string | null
+          returned_event_id?: string | null
           service_fee_event_id?: string | null
           stripe_session_id?: string | null
           user_id?: string
@@ -190,6 +282,20 @@ export type Database = {
           {
             foreignKeyName: "wallet_transactions_event_id_fkey"
             columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_transactions_refund_request_id_fkey"
+            columns: ["refund_request_id"]
+            isOneToOne: true
+            referencedRelation: "wallet_refund_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wallet_transactions_returned_event_id_fkey"
+            columns: ["returned_event_id"]
             isOneToOne: false
             referencedRelation: "events"
             referencedColumns: ["id"]
@@ -207,17 +313,20 @@ export type Database = {
         Row: {
           balance: number
           currency: string
+          refund_hold: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
           balance?: number
           currency?: string
+          refund_hold?: number
           user_id: string
         }
         Update: {
           balance?: number
           currency?: string
+          refund_hold?: number
           user_id?: string
         }
         Relationships: []
@@ -227,6 +336,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      begin_wallet_refund: {
+        Args: { p_amount_cents: number; p_request_id: string }
+        Returns: string
+      }
+      begin_wallet_refund_ordered: {
+        Args: { p_amount_cents: number; p_request_id: string }
+        Returns: string
+      }
       claim_mystery_gift: {
         Args: {
           p_box: number
@@ -236,6 +353,11 @@ export type Database = {
         }
         Returns: Json
       }
+      close_mystery_event_internal: {
+        Args: { p_event_id: string }
+        Returns: Json
+      }
+      close_owner_event: { Args: { p_event_id: string }; Returns: Json }
       confirm_mystery_event: {
         Args: { p_event_id: string; p_gift_names: string[] }
         Returns: Json
@@ -251,6 +373,21 @@ export type Database = {
         Returns: boolean
       }
       mystery_game: { Args: { p_token: string }; Returns: Json }
+      reject_wallet_refund_item: {
+        Args: { p_amount_cents: number; p_item_id: string }
+        Returns: boolean
+      }
+      settle_wallet_refund_item: {
+        Args: {
+          p_amount_cents: number
+          p_item_id: string
+          p_payment_intent_id: string
+          p_status: string
+          p_stripe_refund_id: string
+        }
+        Returns: boolean
+      }
+      wallet_summary: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       [_ in never]: never

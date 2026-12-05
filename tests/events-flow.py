@@ -48,7 +48,8 @@ async def main():
   await page.reload(wait_until='networkidle')
   await page.get_by_role('heading',name='Account flow check',exact=True).wait_for()
   print('Saved event reads back after reload')
-  assert await page.get_by_text('Wallet balance',exact=True).count()==1
+  assert await page.get_by_text('Available balance',exact=True).count()==1
+  assert await page.get_by_text('Reserved in open events',exact=True).count()==1
   await page.get_by_role('link',name='Top up',exact=True).click()
   await page.get_by_role('heading',name='Top up your wallet',exact=True).wait_for()
   await page.get_by_role('link',name='← Back to dashboard',exact=True).click()

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ShareQr } from '@/components/share-qr';
 import { UnwrappedGifts } from '@/components/unwrapped-gifts';
+import { CloseEvent } from '@/components/close-event';
 import { legalHead } from '@/components/legal-page';
 import { hostEventOptions } from '@/lib/mystery.queries';
 
@@ -23,7 +24,8 @@ function ShareEvent() {
   return <main className="share-page page-container"><Link to="/dashboard" className="back-link">← Dashboard</Link><span className="step-label">Event confirmed</span><h1>Share the surprise</h1><p className="page-subtitle">{event.name}</p><div className="unwrap-progress"><Gift /><strong>{event.unwrapped} of {event.guest_count} gifts unwrapped</strong></div>
     <div className="share-content"><ShareQr url={url} /><div className="share-link-fields"><label htmlFor="guest-link">Guest link</label><Input id="guest-link" readOnly value={url} /><div className="share-actions"><Button variant="subtle" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setError(''); } catch { setError('Select and copy the guest link above.'); } }}>{copied ? <Check /> : <Copy />}{copied ? 'Copied' : 'Copy link'}</Button><Button asChild variant="ghost"><Link to="/gift/$token" params={{ token: event.share_token }} target="_blank">Open guest page<ExternalLink /></Link></Button></div>{error && <p role="status" className="wallet-note">{error}</p>}</div></div>
     <Button asChild variant="ghost" className="view-event-link"><Link to="/choose-gifts/$eventId" params={{ eventId }}>View event<ExternalLink /></Link></Button>
-    <UnwrappedGifts gifts={event.gifts} guests={event.guest_count} budget={Number(event.total_budget)} currency={event.currency} />
+    <CloseEvent event={event} userId={user.id} />
+    <UnwrappedGifts gifts={event.gifts} guests={event.guest_count} budget={Number(event.total_budget)} currency={event.currency} closed={Boolean(event.closed_at)} />
     {event.unwrapped === event.guest_count && <p className="payment-status">All gifts have been unwrapped. Thanks for joining!</p>}
   </main>;
 }

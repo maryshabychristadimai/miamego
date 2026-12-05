@@ -59,7 +59,7 @@ async def main():
   await page.get_by_role('status').filter(has_text='Top-up successful').wait_for()
   await page.wait_for_function("document.querySelector('.wallet-value')?.textContent === 'USD 5.00'")
   assert 'Top up via Stripe' in await page.locator('.history-list').inner_text()
-  assert '+USD 5.00' in await page.locator('.history-list').inner_text()
+  assert '+$5.00' in await page.locator('.history-list').inner_text()
   await page.screenshot(path='/tmp/browser/top-up/confirmed-fixture.png')
   await page.reload(wait_until='networkidle')
   assert await page.locator('.wallet-value').inner_text()=='USD 5.00'

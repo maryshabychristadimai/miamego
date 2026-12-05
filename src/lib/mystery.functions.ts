@@ -5,12 +5,17 @@ import { eventIdSchema, confirmationSchema, gameInput, claimInput, gameSchema, r
 
 export const hostEvent = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).inputValidator(eventIdSchema)
   .handler(async ({ data, context }) => {
-    const { data: event, error } = await context.supabase.from('events').select('id,name,total_budget,currency,guest_count,guest_names,status,share_token,spent_usd').eq('id', data.eventId).eq('user_id', context.userId).single();
+    const { data: event, error } = await context.supabase.from('events').select('id,name,total_budget,currency,guest_count,guest_names,status,share_token,spent_usd,closed_at,returned_usd').eq('id', data.eventId).eq('user_id', context.userId).single();
     if (error || !event) throw new Error('This event is not available.');
-    const { data: gifts, error: giftError } = await context.supabase.from('event_gifts').select('box_number,gift_name,amount,currency,guest_name,guest_email,claimed_at').eq('event_id', event.id).order('box_number');
+    const { data: gifts, error: giftError } = await context.supabase.from('event_gifts').select('box_number,gift_name,amount,currency,guest_name,guest_email,claimed_at').eq('event_id', event.id).order('box_number').limit(1000);
     if (giftError) throw new Error('Gift progress could not be loaded.');
     return { ...event, gifts: gifts ?? [], unwrapped: gifts?.filter(gift => gift.claimed_at !== null).length ?? 0 };
   });
+export const closeEvent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(eventIdSchema).handler(async ({ context, data }) => {
+  const { data: result, error } = await context.supabase.rpc('close_owner_event', { p_event_id: data.eventId });
+  if (error) throw new Error('Your event could not be closed. Please try again.');
+  return z.object({ closed: z.boolean(), returned: z.number() }).parse(result);
+});
 export const confirmEvent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(confirmationSchema)
   .handler(async ({ data, context }) => {
     const { data: result, error } = await context.supabase.rpc('confirm_mystery_event', { p_event_id: data.eventId, p_gift_names: data.gifts });

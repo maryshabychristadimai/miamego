@@ -33,3 +33,9 @@
 - [x] Add the 5% fee summary, atomic total debit, and separate non-refundable fee history.
 - [x] Add owner-only unwrapped details and value progress on event and Share pages, refreshing every five seconds.
 - [x] Update the homepage gift note and verify rules and host/guest flows.
+
+# Wallet refunds and closed events
+- [x] Show available balance and unpicked gift credits reserved in open events.
+- [x] Close events manually or after the last pick and return unused gift credits once.
+- [x] Add newest-payment-first partial/all Stripe test refunds with durable duplicate protection.
+- [x] Verify actual Stripe refunds, wallet rules, owner access, and mobile views.

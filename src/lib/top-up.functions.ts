@@ -23,6 +23,7 @@ export const createTopUpCheckout = createServerFn({ method: 'POST' })
           mode: 'payment', payment_method_types: ['card'],
           client_reference_id: context.userId,
           metadata: { top_up_id: topUp.id, user_id: context.userId },
+          payment_intent_data: { metadata: { top_up_id: topUp.id, user_id: context.userId } },
           line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: topUp.amount_cents, product_data: { name: 'Mi Amego wallet top-up' } } }],
           success_url: `${origin}/dashboard?payment=success&session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${origin}/dashboard?payment=cancelled`,

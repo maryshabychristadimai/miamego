@@ -36,6 +36,34 @@
       "when": 1796454598214,
       "tag": "0004_event_service_fee",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796455411322,
+      "tag": "0005_wallet_refunds_and_event_closure",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796455520742,
+      "tag": "0006_refund_order_and_rejection",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796456143132,
+      "tag": "0007_protect_event_return_funding",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796456172722,
+      "tag": "0008_allow_event_lifecycle_after_date",
+      "breakpoints": true
     }
   ]
 }
