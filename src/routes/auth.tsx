@@ -5,9 +5,24 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { plannerSearch } from '@/lib/event-schema';
-import { legalHead } from '@/components/legal-page';
 
-export const Route = createFileRoute('/auth')({validateSearch:plannerSearch,head:()=>legalHead('Host account','Sign up or log in to plan your Mi Amego celebrations.','/auth'),component:Auth});
+export const Route = createFileRoute('/auth')({
+ validateSearch:plannerSearch,
+ head:()=>({
+  meta:[
+   {title:'Mi Amego · Plan better, never regret!'},
+   {name:'description',content:'Sign up or log in to plan your Mi Amego celebrations.'},
+   {property:'og:title',content:'Mi Amego · Plan better, never regret!'},
+   {property:'og:description',content:'Sign up or log in to plan your Mi Amego celebrations.'},
+   {property:'og:type',content:'website'},
+   {property:'og:url',content:'https://miamego.lovable.app/auth'},
+   {name:'twitter:card',content:'summary_large_image'},
+   {name:'twitter:title',content:'Mi Amego · Plan better, never regret!'},
+  ],
+  links:[{rel:'canonical',href:'https://miamego.lovable.app/auth'}],
+ }),
+ component:Auth,
+});
 function Auth() {
  const search=Route.useSearch(); const navigate=useNavigate();
  const [mode,setMode]=useState<'login'|'signup'>('login');
