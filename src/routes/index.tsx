@@ -8,6 +8,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from '@/integrations/supabase/client';
+import { WelcomeGreeting } from '@/components/welcome-greeting';
 import { currencies, gifts, isFutureDate, occasions, validatePlan } from "@/lib/planner";
 import tech from "@/assets/gift-tech-tile.webp.asset.json";
 import coffee from "@/assets/gift-coffee-tile.webp.asset.json";
@@ -83,6 +84,7 @@ function Index() {
         <section className="planner-band">
           <div className="page-container">
             <h1>Plan better, never regret!</h1>
+            <WelcomeGreeting />
             <form className="planner" onSubmit={(event) => { event.preventDefault(); submit(); }} noValidate>
               <div className="planner-field">
                 <label className="field-label" htmlFor="occasion"><PartyPopper />Occasion</label>

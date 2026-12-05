@@ -1,4 +1,6 @@
 # Mi Amego homepage
+- [x] Add non-chargeable coming-soon Add-ons before event confirmation.
+- [x] Add private, daily/status-change AI welcome messages and verify both flows.
 - [x] Build the branded homepage, planner, gift tiles, steps, and coming-soon services.
 - [x] Check planner rules and mobile/desktop interactions.
 

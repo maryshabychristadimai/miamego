@@ -42,6 +42,8 @@ async def main():
   assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   await page.screenshot(path='/tmp/browser/mystery/choose-mobile.png')
   await page.set_viewport_size({'width':1280,'height':1800})
+  await page.get_by_role('button',name='Continue to Add-ons',exact=True).click()
+  await page.get_by_role('button',name='Skip for now',exact=True).click()
   await page.get_by_role('button',name='Confirm event',exact=True).click()
   await page.get_by_role('alert').filter(has_text='Please top up').wait_for()
   assert db('events?id=eq.'+event_id)[0]['status']=='draft'

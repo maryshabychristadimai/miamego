@@ -36,6 +36,8 @@ async def main():
         event_id = page.url.split('/')[-1]
         event = db('events?id=eq.' + event_id)[0]
         owner = event['user_id']
+        await page.get_by_role('button', name='Continue to Add-ons', exact=True).click()
+        await page.get_by_role('button', name='Skip for now', exact=True).click()
         assert 'Gifts $200.00 · Mi Amego service fee (5%) $10.00 · Total $210.00' in await page.locator('.confirmation-summary').inner_text()
         await page.set_viewport_size({'width': 390, 'height': 844})
         assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')

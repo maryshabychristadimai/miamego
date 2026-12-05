@@ -64,6 +64,13 @@
       "when": 1796456172722,
       "tag": "0008_allow_event_lifecycle_after_date",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796457116443,
+      "tag": "0009_daily_welcome_messages",
+      "breakpoints": true
     }
   ]
 }

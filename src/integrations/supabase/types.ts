@@ -331,6 +331,37 @@ export type Database = {
         }
         Relationships: []
       }
+      welcome_messages: {
+        Row: {
+          created_at: string
+          generation_day: string
+          id: string
+          message: string
+          state: string
+          status_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          generation_day: string
+          id?: string
+          message?: string
+          state?: string
+          status_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generation_day?: string
+          id?: string
+          message?: string
+          state?: string
+          status_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -376,6 +407,10 @@ export type Database = {
       reject_wallet_refund_item: {
         Args: { p_amount_cents: number; p_item_id: string }
         Returns: boolean
+      }
+      reserve_welcome_message: {
+        Args: { p_timezone: string; p_user_id: string }
+        Returns: Json
       }
       settle_wallet_refund_item: {
         Args: {

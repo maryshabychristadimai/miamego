@@ -71,6 +71,14 @@
 .category-button[data-active=true]::after { content: ''; width: 28px; height: 3px; background: var(--primary); position: absolute; bottom: 0; border-radius: 3px; }
 .planner-band { background: var(--secondary); text-align: center; padding-block: 40px 30px; }
 .planner-band h1 { font-size: 25px; font-weight: 500; line-height: 1.3; margin-bottom: 28px; }
+.welcome-greeting { max-width: 650px; margin: -10px auto 22px; font-size: 14px; line-height: 1.7; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.addons-section { margin-top: 28px; }
+.addon-card .coming-soon { margin-bottom: 14px; }
+.addon-card > div { min-width: 0; }
+.addons-note { margin-top: 24px; max-width: 740px; font-size: 13px; line-height: 1.8; color: var(--muted-foreground); }
+.confirmation-gifts { margin-top: 28px; }
+.confirmation-gifts h2 { font-size: 18px; font-weight: 500; margin-bottom: 14px; }
+.confirmation-gifts p { font-size: 13px; line-height: 1.8; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .planner { max-width: 916px; margin: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 70px; align-items: center; padding: 12px 10px; border: 1px solid var(--border); border-radius: 60px; background: var(--background); box-shadow: var(--subtle-shadow); text-align: left; }
 .planner-field { padding: 3px 16px; min-width: 0; border-right: 1px solid var(--border); }
 .planner-field:nth-child(4) { border-right: 0; }

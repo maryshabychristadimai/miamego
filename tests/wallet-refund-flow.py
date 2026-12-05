@@ -52,6 +52,7 @@ async def main():
    await page.goto(BASE+'/create-event?occasion=Birthday&date=2027-01-20&guests=5&budget=200&currency=INR',wait_until='domcontentloaded');await page.wait_for_timeout(1200)
    await page.get_by_label('Event name').fill(name);await page.get_by_role('button',name='Save event',exact=True).click();await page.wait_for_timeout(1500)
    await page.get_by_role('heading',name='Choose gifts',exact=True).wait_for();event_id=page.url.split('/')[-1];events.append(event_id)
+   await page.get_by_role('button',name='Continue to Add-ons',exact=True).click();await page.get_by_role('button',name='Skip for now',exact=True).click()
    await page.get_by_role('button',name='Confirm event',exact=True).click();await page.wait_for_timeout(1500);await page.get_by_role('heading',name='Share the surprise').wait_for()
    event=db('events?id=eq.'+event_id)[0];token=event['share_token']
    assert float(db('wallets?user_id=eq.'+owner)[0]['balance'])==147.48

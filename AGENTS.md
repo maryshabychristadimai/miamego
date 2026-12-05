@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
+- Keep the gift/Add-ons/confirmation wizard in the host event view so unsaved gift choices survive navigation between steps; coming-soon Add-ons have no financial inputs or spending calls.
+- Reserve AI welcome generation atomically in owner-private daily/status-key rows before inference; only aggregate event state reaches the server-only AI gateway and failed or unknown generations are never replayed automatically.
 - Use Lovable Cloud email accounts and owner-scoped events.
 - Mystery event confirmation and anonymous gift claims run in transactional database functions; event and wallet locks plus unique event/email constraints prevent repeated spending and concurrent duplicate picks.
 - Anonymous game reads expose only numbered availability and event names; gift names and guest PII stay owner-scoped, with only the freshly claimed gift returned to its guest.
