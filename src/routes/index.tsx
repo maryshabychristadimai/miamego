@@ -17,13 +17,14 @@ import wellness from "@/assets/gift-wellness-tile.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Mi Amego · Thoughtful gifts, better celebrations" },
+    { title: "Mi Amego · Plan better, never regret!" },
     { name: "description", content: "Plan better, never regret! Plan your celebration and discover digital gift cards for teams and friends anywhere in the world." },
-    { property: "og:title", content: "Mi Amego · Thoughtful gifts, better celebrations" },
+    { property: "og:title", content: "Mi Amego · Plan better, never regret!" },
     { property: "og:description", content: "One group, one budget, thoughtful digital gifts for everyone. Celebrate together, wherever you are." },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://miamego.lovable.app/" },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: "Mi Amego · Plan better, never regret!" },
   ], links: [{ rel: "canonical", href: "https://miamego.lovable.app/" }] }),
   component: Index,
 });
