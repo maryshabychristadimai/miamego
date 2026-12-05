@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep homepage interactions client-side without simulated authentication or stored submissions until real services are requested; the initial page is a design-only experience.
+- Keep planner validation in a shared browser-safe module with rule tests so the date picker and submission enforce the same constraints.
+- Define visual roles and reusable layout styles in src/styles.css and interactive variants in the shared Button component to keep the app consistent.
