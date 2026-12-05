@@ -22,7 +22,12 @@ async def main():
   await page.get_by_label('Guests',exact=True).fill('3')
   await page.get_by_label('Budget',exact=True).fill('90')
   await page.get_by_role('button',name='Plan your celebration').click()
-  await page.get_by_role('heading',name='Welcome back').wait_for()
+  try:
+   await page.get_by_role('heading',name='Welcome back').wait_for(timeout=30000)
+  except Exception:
+   await page.screenshot(path=str(P/'failed-start.png'))
+   print('Start URL:',page.url,'Alerts:',await page.get_by_role('alert').all_text_contents())
+   raise
   email=f'flow-{secrets.token_hex(6)}@example.com'
   password=secrets.token_urlsafe(18)
   await signup(page,email,password)
@@ -66,7 +71,7 @@ async def main():
   await page.get_by_role('heading',name='Welcome back').wait_for()
   await page.get_by_label('Email',exact=True).fill(email)
   await page.get_by_label('Password',exact=True).fill(password)
-  await page.get_by_role('button',name='Log in',exact=True).click()
+  await page.locator('form').get_by_role('button',name='Log in',exact=True).click()
   await page.get_by_role('heading',name='Account flow check',exact=True).wait_for(timeout=30000)
   print('Logged out dashboard redirects to login; password login restores saved events. Runtime errors:',errors)
   await browser.close()
