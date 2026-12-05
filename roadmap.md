@@ -13,3 +13,10 @@
 - [x] Preserve planner details through login and save private events.
 - [x] Add host dashboard, USD wallet balance, and history.
 - [x] Verify signup, saving, owner isolation, and mobile layout.
+
+# Stripe test wallet top-ups
+- [ ] Connect the user's own Stripe test account.
+- [ ] Add amount selection and Stripe Checkout.
+- [ ] Add verified, atomic, duplicate-safe wallet crediting.
+- [ ] Verify payment, cancellation, history and dashboard return.
+- [ ] Configure Stripe test webhook signing secret and verify a real Checkout payment.

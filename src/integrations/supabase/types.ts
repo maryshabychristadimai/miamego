@@ -54,12 +54,47 @@ export type Database = {
         }
         Relationships: []
       }
+      wallet_top_ups: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          credited_at: string | null
+          currency: string
+          id: string
+          status: string
+          stripe_session_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          created_at?: string
+          credited_at?: string | null
+          currency?: string
+          id: string
+          status?: string
+          stripe_session_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          credited_at?: string | null
+          currency?: string
+          id?: string
+          status?: string
+          stripe_session_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       wallet_transactions: {
         Row: {
           amount: number
           created_at: string
           description: string
           id: string
+          stripe_session_id: string | null
           user_id: string
         }
         ComputedFields: never
@@ -68,6 +103,7 @@ export type Database = {
           created_at?: string
           description: string
           id?: string
+          stripe_session_id?: string | null
           user_id: string
         }
         Update: {
@@ -75,6 +111,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          stripe_session_id?: string | null
           user_id?: string
         }
         Relationships: []
@@ -103,7 +140,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      credit_stripe_top_up: {
+        Args: {
+          p_amount_cents: number
+          p_currency: string
+          p_session_id: string
+          p_top_up_id: string
+          p_user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

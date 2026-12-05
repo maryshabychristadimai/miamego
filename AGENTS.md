@@ -30,7 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Use Lovable Cloud email accounts and owner-scoped events; wallet reads are real but top-ups and gift spending remain unconnected until requested.
+- Use Lovable Cloud email accounts and owner-scoped events; gift spending remains unconnected until requested.
+- Stripe wallet top-ups use the owner's test account; checkout creation requires account authentication, while only a signature-verified webhook may call the service-role-only atomic credit function, preventing forged or duplicate credits.
+- Keep USD top-up amount rules in the shared browser-safe top-up module; keep Stripe SDK and private credentials behind dynamic server imports so secrets never enter the browser.
 - Keep planner validation in a shared browser-safe module with rule tests so the date picker and submission enforce the same constraints.
 - Define visual roles and reusable layout styles in src/styles.css and interactive variants in the shared Button component to keep the app consistent.
 - Render SiteShell around the root Outlet so the linked brand, login state, and legal footer stay identical across routes; legal page framing and metadata use the shared legal-page module.
