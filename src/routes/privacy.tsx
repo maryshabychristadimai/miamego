@@ -1,0 +1,11 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalContact, LegalPage, legalHead } from "@/components/legal-page";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => legalHead("Privacy", "Draft demo privacy policy for Mi Amego event details, payment handling, and basic cookieless visit statistics.", "/privacy"),
+  component: Privacy,
+});
+
+function Privacy() {
+  return <LegalPage title="Privacy"><section><h2>Event information</h2><p>When the event service is enabled, we collect host and guest names and emails only to run events and deliver digital gift cards. The current demo does not collect or save this information. We do not sell personal data.</p></section><section><h2>Payments</h2><p>Payment details are handled by Stripe, not stored by Mi Amego. The planned demo payment flow uses Stripe test mode; Stripe is not connected in this version.</p></section><section><h2>Basic visit statistics</h2><p>We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn’t identify you. Click tracking is off.</p><p>These statistics also include where visitors came from, their country, browser, operating system and device type. The analytics stores nothing on your device, does not keep IP addresses, and cannot recognise returning visitors. Detailed data is kept for 90 days and daily summaries for a year.</p><p>Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">Lovable’s privacy policy</a> explains how it handles it.</p></section><section><h2>Hosting and fonts</h2><p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p><p>We use Google Fonts to display the site’s lettering. Your browser connects to Google to load the font, so Google receives your IP address and browser request information. <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google’s privacy policy</a> explains its handling of this data.</p></section><section><h2>Your choices</h2><p>You can ask us to delete your personal data by emailing the contact below.</p></section><LegalContact /></LegalPage>;
+}

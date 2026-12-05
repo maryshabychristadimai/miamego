@@ -124,6 +124,27 @@
 .site-footer { border-top: 1px solid var(--border); min-height: 78px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 14px 16px; font-size: 11px; color: var(--muted-foreground); }
 .site-footer .brand { color: var(--foreground); }
 .site-footer .wordmark { font-size: 16px; }
+.site-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.site-shell > .site-header { width: 100%; flex-shrink: 0; }
+.site-content { flex: 1; }
+.brand { text-decoration: none; color: var(--foreground); }
+.site-footer { flex-direction: column; gap: 16px; }
+.footer-brand-row, .footer-legal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.footer-legal-row { gap: 20px; line-height: 1.7; }
+.footer-legal-row nav { display: flex; gap: 18px; }
+.footer-legal-row a { color: var(--muted-foreground); text-decoration: none; }
+.footer-legal-row a:hover { color: var(--foreground); text-decoration: underline; }
+.legal-page { max-width: 800px; padding-top: 32px; padding-bottom: 64px; }
+.back-link { font-size: 13px; color: var(--muted-foreground); text-decoration: none; }
+.back-link:hover { color: var(--foreground); }
+.legal-heading { padding-block: 28px; border-bottom: 1px solid var(--border); }
+.draft-label { display: inline-block; font-size: 11px; padding: 6px 10px; background: var(--accent); border-radius: 4px; margin-bottom: 16px; }
+.legal-heading h1 { font-size: 32px; font-weight: 500; margin-bottom: 14px; }
+.legal-heading p, .legal-copy p { font-size: 14px; line-height: 1.85; color: var(--muted-foreground); }
+.legal-copy section { margin-top: 26px; }
+.legal-copy h2 { font-size: 17px; font-weight: 500; margin-bottom: 10px; }
+.legal-copy p + p { margin-top: 12px; }
+.legal-copy a { color: var(--foreground); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .summary-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 10px; }
 .summary-list dt { font-size: 12px; color: var(--muted-foreground); margin-bottom: 4px; }
 .summary-list dd { margin: 0; font-size: 14px; }

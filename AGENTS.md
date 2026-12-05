@@ -33,3 +33,4 @@ use the editor.
 - Keep homepage interactions client-side without simulated authentication or stored submissions until real services are requested; the initial page is a design-only experience.
 - Keep planner validation in a shared browser-safe module with rule tests so the date picker and submission enforce the same constraints.
 - Define visual roles and reusable layout styles in src/styles.css and interactive variants in the shared Button component to keep the app consistent.
+- Render SiteShell around the root Outlet so the linked brand, login state, and legal footer stay identical across routes; legal page framing and metadata use the shared legal-page module.

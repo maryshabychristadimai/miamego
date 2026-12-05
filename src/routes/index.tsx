@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { format } from "date-fns";
-import { ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, ChevronDown, Gift, Globe2, Grid2X2, HandCoins, PartyPopper, Sparkles, SprayCan, Users, Utensils, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, Gift, Globe2, Grid2X2, HandCoins, PartyPopper, Sparkles, SprayCan, Users, Utensils, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
@@ -14,7 +14,6 @@ import coffee from "@/assets/gift-coffee-tile.webp.asset.json";
 import books from "@/assets/gift-books-tile.webp.asset.json";
 import plants from "@/assets/gift-plants-tile.webp.asset.json";
 import wellness from "@/assets/gift-wellness-tile.webp.asset.json";
-import logo from "@/assets/mi-amego-logo.svg";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -23,8 +22,9 @@ export const Route = createFileRoute("/")({
     { property: "og:title", content: "Mi Amego · Thoughtful gifts, better celebrations" },
     { property: "og:description", content: "One group, one budget, thoughtful digital gifts for everyone. Celebrate together, wherever you are." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://miamego.lovable.app/" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "canonical", href: "https://miamego.lovable.app/" }] }),
   component: Index,
 });
 
@@ -71,10 +71,6 @@ function Index() {
   }
   return (
     <>
-      <header className="site-header page-container">
-        <div className="brand"><img className="brand-mark" src={logo} alt="" /><span className="wordmark">MI AMEGO</span></div>
-        <Button variant="subtle" className="login-button" onClick={() => setDialog("login")}>Log in <ChevronDown className="size-3" /></Button>
-      </header>
       <main>
         <nav className="category-nav page-container" aria-label="Celebration categories">
           {categories.map(({ name, occasion: value, icon: Icon }) => <Button key={name} variant="category" data-active={occasion === value} aria-pressed={occasion === value} onClick={() => { setOccasion(value); setErrors({}); }}><Icon />{name}</Button>)}
@@ -112,7 +108,6 @@ function Index() {
         <section className="steps-section" aria-labelledby="steps-heading"><div className="page-container"><h2 id="steps-heading">How it works</h2><div className="steps-grid">{steps.map(({ icon: Icon, title, description }, index) => <article className="step" key={title}><span className="step-icon"><Icon /></span><div><h3><span className="step-number">0{index + 1}.</span> {title}</h3><p>{description}</p></div></article>)}</div></div></section>
         <section className="services-section page-container" aria-labelledby="services-heading"><div className="section-heading"><div className="services-heading"><h2 id="services-heading">More for your celebration</h2><span className="coming-soon"><Sparkles />Coming soon</span></div></div><div className="services-grid">{services.map(({ icon: Icon, name, description }) => <article className="service-card" key={name}><Icon className="service-icon" /><div><h3>{name}</h3><p>{description}</p>{notified.includes(name) ? <p className="notification" role="status"><Check />Thanks! We'll let you know.</p> : <Button variant="subtle" className="notify-button" aria-label={`Notify me about ${name.toLowerCase()}`} onClick={() => setNotified(current => [...current, name])}><Bell />Notify me</Button>}</div></article>)}</div></section>
       </main>
-      <footer className="site-footer"><div className="brand"><img className="brand-mark" src={logo} alt="" /><span className="wordmark">MI AMEGO</span></div><span>·</span><span>Plan better, never regret!</span></footer>
       <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="max-w-[calc(100%-32px)] sm:max-w-md"><DialogHeader><DialogTitle>{dialog === "login" ? "A little more joy is on its way." : "Your celebration, at a glance"}</DialogTitle><DialogDescription>{dialog === "login" ? "Mi Amego accounts are coming soon. For now, find a little inspiration for your next celebration." : "A thoughtful start to your next celebration. Invitations and gifting are coming soon."}</DialogDescription></DialogHeader>{dialog === "plan" && <dl className="summary-list"><div><dt>Occasion</dt><dd>{occasion}</dd></div><div><dt>When</dt><dd>{date ? format(date, 'dd MMM yyyy') : ''}</dd></div><div><dt>Guests</dt><dd>{guests} people</dd></div><div><dt>Total budget</dt><dd>{currency} {Number(budget).toLocaleString()}</dd></div></dl>}<Button variant="default" onClick={() => setDialog(null)}>{dialog === "login" ? "Back to the celebration" : "Keep exploring"}<ArrowRight /></Button></DialogContent></Dialog>
     </>
   );
