@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, Gift, Globe2, Grid2X2, HandCoins, PartyPopper, Sparkles, SprayCan, Users, Utensils, Wallet } from "lucide-react";
@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase } from '@/integrations/supabase/client';
 import { currencies, gifts, isFutureDate, occasions, validatePlan } from "@/lib/planner";
 import tech from "@/assets/gift-tech-tile.webp.asset.json";
 import coffee from "@/assets/gift-coffee-tile.webp.asset.json";
@@ -54,13 +54,17 @@ function Index() {
   const [currency, setCurrency] = useState("USD");
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [dialog, setDialog] = useState<"login" | "plan" | null>(null);
+  const navigate = useNavigate();
   const [notified, setNotified] = useState<string[]>([]);
   const track = useRef<HTMLDivElement>(null);
-  function submit() {
+  async function submit() {
     const next = validatePlan({ occasion, date, guests, budget, currency });
     setErrors(next);
-    if (Object.keys(next).length === 0) setDialog("plan");
+    if (Object.keys(next).length > 0 || !date) return;
+    const search = { occasion, date: format(date,'yyyy-MM-dd'), guests, budget, currency };
+    const { data } = await supabase.auth.getUser();
+    if (data.user) await navigate({ to: '/create-event', search });
+    else await navigate({ to: '/auth', search: { ...search, next: 'create' } });
   }
   function scroll(direction: number) {
     const el = track.current;
@@ -108,7 +112,6 @@ function Index() {
         <section className="steps-section" aria-labelledby="steps-heading"><div className="page-container"><h2 id="steps-heading">How it works</h2><div className="steps-grid">{steps.map(({ icon: Icon, title, description }, index) => <article className="step" key={title}><span className="step-icon"><Icon /></span><div><h3><span className="step-number">0{index + 1}.</span> {title}</h3><p>{description}</p></div></article>)}</div></div></section>
         <section className="services-section page-container" aria-labelledby="services-heading"><div className="section-heading"><div className="services-heading"><h2 id="services-heading">More for your celebration</h2><span className="coming-soon"><Sparkles />Coming soon</span></div></div><div className="services-grid">{services.map(({ icon: Icon, name, description }) => <article className="service-card" key={name}><Icon className="service-icon" /><div><h3>{name}</h3><p>{description}</p>{notified.includes(name) ? <p className="notification" role="status"><Check />Thanks! We'll let you know.</p> : <Button variant="subtle" className="notify-button" aria-label={`Notify me about ${name.toLowerCase()}`} onClick={() => setNotified(current => [...current, name])}><Bell />Notify me</Button>}</div></article>)}</div></section>
       </main>
-      <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="max-w-[calc(100%-32px)] sm:max-w-md"><DialogHeader><DialogTitle>{dialog === "login" ? "A little more joy is on its way." : "Your celebration, at a glance"}</DialogTitle><DialogDescription>{dialog === "login" ? "Mi Amego accounts are coming soon. For now, find a little inspiration for your next celebration." : "A thoughtful start to your next celebration. Invitations and gifting are coming soon."}</DialogDescription></DialogHeader>{dialog === "plan" && <dl className="summary-list"><div><dt>Occasion</dt><dd>{occasion}</dd></div><div><dt>When</dt><dd>{date ? format(date, 'dd MMM yyyy') : ''}</dd></div><div><dt>Guests</dt><dd>{guests} people</dd></div><div><dt>Total budget</dt><dd>{currency} {Number(budget).toLocaleString()}</dd></div></dl>}<Button variant="default" onClick={() => setDialog(null)}>{dialog === "login" ? "Back to the celebration" : "Keep exploring"}<ArrowRight /></Button></DialogContent></Dialog>
     </>
   );
 }

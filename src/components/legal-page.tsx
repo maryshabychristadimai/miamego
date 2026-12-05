@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
-  return <main className="legal-page page-container"><Link to="/" className="back-link">← Back to Mi Amego</Link><header className="legal-heading"><span className="draft-label">Draft – demo version</span><h1>{title}</h1><p>This draft describes the planned event service. The current demo does not collect event details or process payments.</p></header><div className="legal-copy">{children}</div></main>;
+  return <main className="legal-page page-container"><Link to="/" className="back-link">← Back to Mi Amego</Link><header className="legal-heading"><span className="draft-label">Draft – demo version</span><h1>{title}</h1><p>This draft covers host accounts and saved events, plus the planned gifting service. Payments are not connected in this version.</p></header><div className="legal-copy">{children}</div></main>;
 }
 
 export function LegalContact() {

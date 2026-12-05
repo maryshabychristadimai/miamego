@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796450809709,
+      "tag": "0000_create_host_events_wallets",
+      "breakpoints": true
+    }
+  ]
+}

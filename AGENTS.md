@@ -30,7 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Keep homepage interactions client-side without simulated authentication or stored submissions until real services are requested; the initial page is a design-only experience.
+- Use Lovable Cloud email accounts and owner-scoped events; wallet reads are real but top-ups and gift spending remain unconnected until requested.
 - Keep planner validation in a shared browser-safe module with rule tests so the date picker and submission enforce the same constraints.
 - Define visual roles and reusable layout styles in src/styles.css and interactive variants in the shared Button component to keep the app consistent.
 - Render SiteShell around the root Outlet so the linked brand, login state, and legal footer stay identical across routes; legal page framing and metadata use the shared legal-page module.
+- Keep protected pages under _authenticated with the client-only account gate, and protect every private server function with requireSupabaseAuth and owner RLS; planner search fields persist through the public auth page.
+- The root owns the single account-state subscriber and AccountContext; sign-out cancels and clears queries before clearing the session to avoid cross-account data reuse.
