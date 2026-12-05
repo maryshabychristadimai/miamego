@@ -21,3 +21,10 @@
 - [x] Verify signature checks, unpaid/cancelled handling, duplicate credit protection, history and dashboard return with signed test fixtures.
 - [x] Configure Stripe test webhook signing secret.
 - [ ] Verify a completed Stripe card payment and automatic delivery: awaiting publication (Stripe endpoint targets the published site); automated hosted-card submission did not complete.
+
+# Mystery gift game
+- [x] Add gift choices and per-guest amounts after saving events.
+- [x] Confirm events with fixed demo USD rates and atomic wallet spending.
+- [x] Add host share links, QR codes and unwrap counts.
+- [x] Add public guest picks with one email per event and race-safe claims.
+- [x] Verify host and guest flows, wallet rules and mobile layouts.

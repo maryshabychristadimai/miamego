@@ -17,6 +17,9 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedCreateEventRouteImport } from './routes/_authenticated/create-event'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedTopUpRouteImport } from './routes/_authenticated/top-up'
+import { Route as GiftTokenRouteImport } from './routes/gift.$token'
+import { Route as AuthenticatedChooseGiftsEventIdRouteImport } from './routes/_authenticated/choose-gifts.$eventId'
+import { Route as AuthenticatedShareEventIdRouteImport } from './routes/_authenticated/share.$eventId'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +62,23 @@ const AuthenticatedTopUpRoute = AuthenticatedTopUpRouteImport.update({
   path: '/top-up',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const GiftTokenRoute = GiftTokenRouteImport.update({
+  id: '/gift/$token',
+  path: '/gift/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedChooseGiftsEventIdRoute =
+  AuthenticatedChooseGiftsEventIdRouteImport.update({
+    id: '/choose-gifts/$eventId',
+    path: '/choose-gifts/$eventId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedShareEventIdRoute =
+  AuthenticatedShareEventIdRouteImport.update({
+    id: '/share/$eventId',
+    path: '/share/$eventId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
   id: '/api/public/stripe-webhook',
   path: '/api/public/stripe-webhook',
@@ -73,6 +93,9 @@ export interface FileRoutesByFullPath {
   '/create-event': typeof AuthenticatedCreateEventRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/top-up': typeof AuthenticatedTopUpRoute
+  '/gift/$token': typeof GiftTokenRoute
+  '/choose-gifts/$eventId': typeof AuthenticatedChooseGiftsEventIdRoute
+  '/share/$eventId': typeof AuthenticatedShareEventIdRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -83,6 +106,9 @@ export interface FileRoutesByTo {
   '/create-event': typeof AuthenticatedCreateEventRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/top-up': typeof AuthenticatedTopUpRoute
+  '/gift/$token': typeof GiftTokenRoute
+  '/choose-gifts/$eventId': typeof AuthenticatedChooseGiftsEventIdRoute
+  '/share/$eventId': typeof AuthenticatedShareEventIdRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRoutesById {
@@ -95,6 +121,9 @@ export interface FileRoutesById {
   '/_authenticated/create-event': typeof AuthenticatedCreateEventRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/top-up': typeof AuthenticatedTopUpRoute
+  '/gift/$token': typeof GiftTokenRoute
+  '/_authenticated/choose-gifts/$eventId': typeof AuthenticatedChooseGiftsEventIdRoute
+  '/_authenticated/share/$eventId': typeof AuthenticatedShareEventIdRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
 }
 export interface FileRouteTypes {
@@ -107,6 +136,9 @@ export interface FileRouteTypes {
     | '/create-event'
     | '/dashboard'
     | '/top-up'
+    | '/gift/$token'
+    | '/choose-gifts/$eventId'
+    | '/share/$eventId'
     | '/api/public/stripe-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,6 +149,9 @@ export interface FileRouteTypes {
     | '/create-event'
     | '/dashboard'
     | '/top-up'
+    | '/gift/$token'
+    | '/choose-gifts/$eventId'
+    | '/share/$eventId'
     | '/api/public/stripe-webhook'
   id:
     | '__root__'
@@ -128,6 +163,9 @@ export interface FileRouteTypes {
     | '/_authenticated/create-event'
     | '/_authenticated/dashboard'
     | '/_authenticated/top-up'
+    | '/gift/$token'
+    | '/_authenticated/choose-gifts/$eventId'
+    | '/_authenticated/share/$eventId'
     | '/api/public/stripe-webhook'
   fileRoutesById: FileRoutesById
 }
@@ -137,6 +175,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  GiftTokenRoute: typeof GiftTokenRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
 }
 
@@ -198,6 +237,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTopUpRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/gift/$token': {
+      id: '/gift/$token'
+      path: '/gift/$token'
+      fullPath: '/gift/$token'
+      preLoaderRoute: typeof GiftTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/choose-gifts/$eventId': {
+      id: '/_authenticated/choose-gifts/$eventId'
+      path: '/choose-gifts/$eventId'
+      fullPath: '/choose-gifts/$eventId'
+      preLoaderRoute: typeof AuthenticatedChooseGiftsEventIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/share/$eventId': {
+      id: '/_authenticated/share/$eventId'
+      path: '/share/$eventId'
+      fullPath: '/share/$eventId'
+      preLoaderRoute: typeof AuthenticatedShareEventIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/stripe-webhook': {
       id: '/api/public/stripe-webhook'
       path: '/api/public/stripe-webhook'
@@ -212,12 +272,16 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCreateEventRoute: typeof AuthenticatedCreateEventRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedTopUpRoute: typeof AuthenticatedTopUpRoute
+  AuthenticatedChooseGiftsEventIdRoute: typeof AuthenticatedChooseGiftsEventIdRoute
+  AuthenticatedShareEventIdRoute: typeof AuthenticatedShareEventIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCreateEventRoute: AuthenticatedCreateEventRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedTopUpRoute: AuthenticatedTopUpRoute,
+  AuthenticatedChooseGiftsEventIdRoute: AuthenticatedChooseGiftsEventIdRoute,
+  AuthenticatedShareEventIdRoute: AuthenticatedShareEventIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -229,6 +293,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  GiftTokenRoute: GiftTokenRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport

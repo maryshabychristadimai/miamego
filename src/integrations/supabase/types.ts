@@ -14,8 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      event_gifts: {
+        Row: {
+          amount: number
+          box_number: number
+          claimed_at: string | null
+          currency: string
+          event_id: string
+          gift_name: string
+          guest_email: string | null
+          guest_name: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          box_number: number
+          claimed_at?: string | null
+          currency: string
+          event_id: string
+          gift_name: string
+          guest_email?: string | null
+          guest_name?: string | null
+          id?: string
+        }
+        Update: {
+          amount?: number
+          box_number?: number
+          claimed_at?: string | null
+          currency?: string
+          event_id?: string
+          gift_name?: string
+          guest_email?: string | null
+          guest_name?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_gifts_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
+          confirmed_at: string | null
           created_at: string
           currency: string
           event_date: string
@@ -24,11 +70,15 @@ export type Database = {
           id: string
           name: string
           occasion: string
+          share_token: string | null
+          spent_usd: number | null
+          status: string
           total_budget: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          confirmed_at?: string | null
           created_at?: string
           currency?: string
           event_date: string
@@ -37,10 +87,14 @@ export type Database = {
           id?: string
           name: string
           occasion: string
+          share_token?: string | null
+          spent_usd?: number | null
+          status?: string
           total_budget: number
           user_id: string
         }
         Update: {
+          confirmed_at?: string | null
           created_at?: string
           currency?: string
           event_date?: string
@@ -49,6 +103,9 @@ export type Database = {
           id?: string
           name?: string
           occasion?: string
+          share_token?: string | null
+          spent_usd?: number | null
+          status?: string
           total_budget?: number
           user_id?: string
         }
@@ -93,7 +150,10 @@ export type Database = {
           amount: number
           created_at: string
           description: string
+          event_id: string | null
           id: string
+          original_amount: number | null
+          original_currency: string | null
           stripe_session_id: string | null
           user_id: string
         }
@@ -102,7 +162,10 @@ export type Database = {
           amount: number
           created_at?: string
           description: string
+          event_id?: string | null
           id?: string
+          original_amount?: number | null
+          original_currency?: string | null
           stripe_session_id?: string | null
           user_id: string
         }
@@ -110,11 +173,22 @@ export type Database = {
           amount?: number
           created_at?: string
           description?: string
+          event_id?: string | null
           id?: string
+          original_amount?: number | null
+          original_currency?: string | null
           stripe_session_id?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "wallet_transactions_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wallets: {
         Row: {
@@ -140,6 +214,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_mystery_gift: {
+        Args: {
+          p_box: number
+          p_email: string
+          p_name: string
+          p_token: string
+        }
+        Returns: Json
+      }
+      confirm_mystery_event: {
+        Args: { p_event_id: string; p_gift_names: string[] }
+        Returns: Json
+      }
       credit_stripe_top_up: {
         Args: {
           p_amount_cents: number
@@ -150,6 +237,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      mystery_game: { Args: { p_token: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
