@@ -15,8 +15,9 @@
 - [x] Verify signup, saving, owner isolation, and mobile layout.
 
 # Stripe test wallet top-ups
-- [ ] Connect the user's own Stripe test account.
-- [ ] Add amount selection and Stripe Checkout.
-- [ ] Add verified, atomic, duplicate-safe wallet crediting.
-- [ ] Verify payment, cancellation, history and dashboard return.
-- [ ] Configure Stripe test webhook signing secret and verify a real Checkout payment.
+- [x] Connect the user's own Stripe test account.
+- [x] Add amount selection and Stripe Checkout.
+- [x] Add verified, atomic, duplicate-safe wallet crediting.
+- [x] Verify signature checks, unpaid/cancelled handling, duplicate credit protection, history and dashboard return with signed test fixtures.
+- [x] Configure Stripe test webhook signing secret.
+- [ ] Verify a completed Stripe card payment and automatic delivery: awaiting publication (Stripe endpoint targets the published site); automated hosted-card submission did not complete.
